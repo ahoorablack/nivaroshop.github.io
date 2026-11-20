@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جعبه لایتنر - مراکز استان‌های ایران</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tahoma', sans-serif; }
+  body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .container {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 22px;
+  }
+  .stats {
+    display: flex;
+    justify-content: space-around;
+    background: #f0f4ff;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: #555;
+  }
+  .stats div { text-align: center; }
+  .stats span { display: block; font-weight: bold; font-size: 18px; color: #667eea; }
+  .card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 16px;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+    user-select: none;
+  }
+  .card:hover { transform: scale(1.02); }
+  .card .label { font-size: 13px; opacity: 0.8; margin-bottom: 15px; }
+  .card .content { font-size: 26px; font-weight: bold; line-height: 1.6; }
+  .card .hint { font-size: 12px; opacity: 0.7; margin-top: 20px; }
+  .buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .buttons.single { grid-template-columns: 1fr; }
+  button {
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  button:active { transform: scale(0.97); }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-show { background: #4caf50; color: white; grid-column: 1 / -1; }
+  .btn-wrong { background: #f44336; color: white; }
+  .btn-right { background: #2196f3; color: white; }
+  .btn-reset { background: #ff9800; color: white; grid-column: 1 / -1; font-size: 13px; padding: 10px; }
+  .box-info {
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+    margin-top: 15px;
+  }
+  .progress {
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    transition: width 0.3s;
+  }
+  .box-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #999;
+    margin-top: 5px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🗃️ جعبه لایتنر</h1>
+  <p style="text-align:center;color:#888;font-size:13px;margin-bottom:15px;">مراکز استان‌های ایران</p>
+
+  <div class="stats">
+    <div>مرور امروز<span id="dueCount">0</span></div>
+    <div>در انتظار<span id="waitingCount">0</span></div>
+    <div>آموخته<span id="learnedCount">0</span></div>
+  </div>
+
+  <div class="card" id="card" onclick="showAnswer()">
+    <div class="label" id="cardLabel">استان</div>
+    <div class="content" id="cardContent">برای شروع دکمه زیر را بزنید</div>
+    <div class="hint" id="cardHint">👆 برای دیدن جواب کلیک کنید</div>
+  </div>
+
+  <div class="buttons" id="startButtons">
+    <button class="btn-show" onclick="nextCard()">شروع / کارت بعدی</button>
+  </div>
+
+  <div class="buttons" id="answerButtons" style="display:none;">
+    <button class="btn-wrong" onclick="answer(false)">❌ اشتباه (برگشت به جعبه ۱)</button>
+    <button class="btn-right" onclick="answer(true)">✅ درست (جعبه بالاتر)</button>
+  </div>
+
+  <div class="buttons single" style="margin-top:10px;">
+    <button class="btn-reset" onclick="resetGame()">🔄 شروع مجدد (ریست کامل)</button>
+  </div>
+
+  <div class="box-info">
+    <div id="boxStatus">جعبه ۱: 0 کارت</div>
+    <div class="progress"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+    <div class="box-labels">
+      <span>جعبه ۱</span><span>جعبه ۲</span><span>جعبه ۳</span><span>جعبه ۴</span><span>جعبه ۵</span>
+    </div>
+  </div>
+</div>
+
+<script>
+const data = [
+  { province: "تهران", capital: "تهران" },
+  { province: "البرز", capital: "کرج" },
+  { province: "اصفهان", capital: "اصفهان" },
+  { province: "خراسان رضوی", capital: "مشهد" },
+  { province: "فارس", capital: "شیراز" },
+  { province: "آذربایجان شرقی", capital: "تبریز" },
+  { province: "آذربایجان غربی", capital: "ارومیه" },
+  { province: "خوزستان", capital: "اهواز" },
+  { province: "گیلان", capital: "رشت" },
+  { province: "مازندران", capital: "ساری" },
+  { province: "کرمان", capital: "کرمان" },
+  { province: "کرمانشاه", capital: "کرمانشاه" },
+  { province: "سیستان و بلوچستان", capital: "زاهدان" },
+  { province: "کردستان", capital: "سنندج" },
+  { province: "همدان", capital: "همدان" },
+  { province: "قم", capital: "قم" },
+  { province: "قزوین", capital: "قزوین" },
+  { province: "مرکزی", capital: "اراک" },
+  { province: "یزد", capital: "یزد" },
+  { province: "هرمزگان", capital: "بندرعباس" },
+  { province: "گلستان", capital: "گرگان" },
+  { province: "اردبیل", capital: "اردبیل" },
+  { province: "بوشهر", capital: "بوشهر" },
+  { province: "چهارمحال و بختیاری", capital: "شهرکرد" },
+  { province: "خراسان شمالی", capital: "بجنورد" },
+  { province: "خراسان جنوبی", capital: "بیرجند" },
+  { province: "لرستان", capital: "خرم‌آباد" },
+  { province: "زنجان", capital: "زنجان" },
+  { province: "سمنان", capital: "سمنان" },
+  { province: "ایلام", capital: "ایلام" },
+  { province: "کهگیلویه و بویراحمد", capital: "یاسوج" }
+];
+
+// سیستم جعبه لایتنر: هر کارت یک box (1..5) و dueDay دارد
+// روزها فاصله مرور: جعبه 1 = هر روز، 2 = 2 روز، 3 = 4 روز، 4 = 7 روز، 5 = 14 روز
+const INTERVALS = { 1: 1, 2: 2, 3: 4, 4: 7, 5: 14 };
+const STORAGE_KEY = 'leitner_iran_capitals_v1';
+
+let state = {};     // province -> { box, dueDay }
+let today = 0;      // شماره روز مجازی (از ذخیره قبلی ادامه می‌یابد)
+let current = null; // کارت فعلی
+let showingAnswer = false;
+
+function loadState() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    const parsed = JSON.parse(saved);
+    state = parsed.state;
+    today = parsed.today;
+  } else {
+    state = {};
+    data.forEach(d => {
+      state[d.province] = { box: 1, dueDay: 0 };
+    });
+    today = 0;
+    saveState();
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ state, today }));
+}
+
+function getDueCards() {
+  return data.filter(d => state[d.province].dueDay <= today);
+}
+
+function getWaitingCount() {
+  return data.filter(d => state[d.province].dueDay > today).length;
+}
+
+function getLearnedCount() {
+  return data.filter(d => state[d.province].box === 5).length;
+}
+
+function updateStats() {
+  document.getElementById('dueCount').textContent = getDueCards().length;
+  document.getElementById('waitingCount').textContent = getWaitingCount();
+  document.getElementById('learnedCount').textContent = getLearnedCount();
+  document.getElementById('progressBar').style.width = (getLearnedCount() / data.length * 100) + '%';
+  
+  let boxCounts = [0,0,0,0,0];
+  data.forEach(d => boxCounts[state[d.province].box - 1]++);
+  document.getElementById('boxStatus').textContent = 
+    `جعبه ۱: ${boxCounts[0]} | جعبه ۲: ${boxCounts[1]} | جعبه ۳: ${boxCounts[2]} | جعبه ۴: ${boxCounts[3]} | جعبه ۵: ${boxCounts[4]}`;
+}
+
+function nextCard() {
+  const due = getDueCards();
+  if (due.length === 0) {
+    // اگر کارت سررسیده نبود، روز را جلو ببر (شبیه‌سازی گذر روز)
+    if (getWaitingCount() > 0) {
+      advanceDay();
+      return nextCard();
+    } else {
+      document.getElementById('cardContent').textContent = "🎉 همه کارت‌ها آموخته شدند!";
+      document.getElementById('cardLabel').textContent = "تبریک";
+      document.getElementById('cardHint').textContent = "برای مرور مجدد، ریست کنید";
+      document.getElementById('startButtons').style.display = 'none';
+      document.getElementById('answerButtons').style.display = 'none';
+      return;
+    }
+  }
+  
+  const randomIndex = Math.floor(Math.random() * due.length);
+  current = due[randomIndex];
+  showingAnswer = false;
+  
+  document.getElementById('cardLabel').textContent = "استان";
+  document.getElementById('cardContent').textContent = current.province;
+  document.getElementById('cardHint').textContent = "👆 برای دیدن مرکز استان کلیک کنید";
+  document.getElementById('card').style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+  
+  document.getElementById('startButtons').style.display = 'none';
+  document.getElementById('answerButtons').style.display = 'none';
+  updateStats();
+}
+
+function showAnswer() {
+  if (!current || showingAnswer) return;
+  showingAnswer = true;
+  
+  document.getElementById('cardLabel').textContent = "مرکز استان";
+  document.getElementById('cardContent').textContent = current.capital;
+  document.getElementById('cardHint').textContent = "آیا درست پاسخ دادی؟";
+  document.getElementById('card').style.background = 'linear-gradient(135deg, #43a047 0%, #1b5e20 100%)';
+  
+  document.getElementById('answerButtons').style.display = 'grid';
+  document.getElementById('startButtons').style.display = 'none';
+}
+
+function answer(isCorrect) {
+  if (!current) return;
+  const cardState = state[current.province];
+  
+  if (isCorrect) {
+    if (cardState.box < 5) cardState.box++;
+    cardState.dueDay = today + INTERVALS[cardState.box];
+  } else {
+    cardState.box = 1;
+    cardState.dueDay = today + INTERVALS[1];
+  }
+  
+  saveState();
+  current = null;
+  showingAnswer = false;
+  
+  document.getElementById('card').style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+  document.getElementById('answerButtons').style.display = 'none';
+  document.getElementById('startButtons').style.display = 'grid';
+  document.getElementById('cardLabel').textContent = "استان";
+  document.getElementById('cardHint').textContent = "برای کارت بعدی دکمه را بزنید";
+  
+  updateStats();
+  
+  // اگر کارت دیگری سررسید است، خودکار نمایش بده
+  if (getDueCards().length > 0) {
+    setTimeout(() => nextCard(), 400);
+  } else {
+    document.getElementById('cardContent').textContent = "همه کارت‌های امروز مرور شد ✅";
+    document.getElementById('cardHint').textContent = "برای ادامه مرور، دکمه را بزنید (روز بعد شبیه‌سازی می‌شود)";
+    document.getElementById('startButtons').style.display = 'grid';
+  }
+}
+
+function advanceDay() {
+  today++;
+  saveState();
+}
+
+function resetGame() {
+  if (!confirm("همه پیشرفت پاک شود و از اول شروع شود؟")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  current = null;
+  showingAnswer = false;
+  loadState();
+  document.getElementById('card').style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+  document.getElementById('cardLabel').textContent = "استان";
+  document.getElementById('cardContent').textContent = "برای شروع دکمه زیر را بزنید";
+  document.getElementById('cardHint').textContent = "👆 برای دیدن جواب کلیک کنید";
+  document.getElementById('startButtons').style.display = 'grid';
+  document.getElementById('answerButtons').style.display = 'none';
+  updateStats();
+}
+
+// شروع
+loadState();
+updateStats();
+</script>
+</body>
+</html>
