@@ -51,6 +51,7 @@
   .logo{
     font-weight:800;font-size:22px;letter-spacing:1px;
     color:var(--accent);display:flex;align-items:center;gap:8px;
+    cursor:pointer;user-select:none;
   }
   .logo::before{content:"💵";font-size:20px}
   .nav-links{display:flex;gap:22px;font-size:15px;align-items:center}
@@ -202,7 +203,7 @@
   }
   .btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
 
-  /* ---------- Modal (Product Detail) ---------- */
+  /* ---------- Product Detail Modal ---------- */
   .modal{
     position:fixed;inset:0;background:rgba(2,8,18,.82);z-index:250;
     display:flex;align-items:center;justify-content:center;padding:20px;
@@ -234,12 +235,6 @@
   .detail-price{font-size:24px;font-weight:800;color:var(--gold);margin-bottom:18px}
 
   /* ---------- Admin Panel ---------- */
-  .admin-fab{
-    position:fixed;bottom:24px;left:24px;background:var(--gold);color:#3a2a00;
-    border:none;padding:14px 20px;border-radius:14px;font-weight:800;cursor:pointer;
-    box-shadow:0 10px 26px rgba(255,183,3,.35);z-index:120;font-size:14px;transition:.2s;
-  }
-  .admin-fab:hover{transform:translateY(-2px)}
   .admin-panel{
     position:fixed;inset:0;background:rgba(2,8,18,.85);z-index:300;
     display:flex;align-items:center;justify-content:center;padding:20px;
@@ -288,9 +283,7 @@
   .about-card .ico{font-size:32px;margin-bottom:12px}
   .about-card h3{margin-bottom:8px;font-size:17px}
   .about-card p{color:var(--muted);font-size:14px}
-  .contact-form{
-    max-width:560px;margin:0 auto;display:grid;gap:12px;
-  }
+  .contact-form{max-width:560px;margin:0 auto;display:grid;gap:12px}
   .contact-form input,.contact-form textarea{
     background:var(--card);border:1px solid var(--border);color:var(--text);
     padding:13px 16px;border-radius:11px;font-size:14px;outline:none;width:100%;
@@ -303,9 +296,10 @@
     position:fixed;bottom:24px;right:24px;background:var(--accent);color:#04201c;
     padding:13px 22px;border-radius:12px;font-weight:800;font-size:14px;
     z-index:400;box-shadow:0 10px 28px rgba(47,182,163,.4);
-    transform:translateY(80px);opacity:0;transition:.3s;
+    transform:translateY(80px);opacity:0;transition:.3s;max-width:320px;
   }
   .toast.show{transform:translateY(0);opacity:1}
+  .toast.error{background:var(--danger);color:#fff;box-shadow:0 10px 28px rgba(224,93,93,.4)}
 
   footer{
     text-align:center;padding:32px 20px;border-top:1px solid var(--border);
@@ -318,7 +312,7 @@
 
 <!-- ===== Navbar ===== -->
 <header class="navbar">
-  <a href="#" class="logo">شهر اسکناس</a>
+  <a href="#" class="logo" id="logoBtn">شهر اسکناس</a>
   <nav class="nav-links">
     <a href="#shop" class="active">فروشگاه</a>
     <a href="#about">درباره ما</a>
@@ -423,11 +417,10 @@
   <div class="modal-card" id="detailCard"></div>
 </div>
 
-<!-- ===== Admin Panel ===== -->
-<button class="admin-fab" id="adminFab">⚙️ مدیریت محصولات</button>
+<!-- ===== Admin Panel (مخفی - فقط با رمز) ===== -->
 <div class="admin-panel" id="adminPanel">
   <div class="admin-card">
-    <h2>پنل مدیریت محصولات</h2>
+    <h2>⚙️ پنل مدیریت محصولات</h2>
     <p class="sub">محصولات جدید اضافه یا حذف کنید. تغییرات در مرورگر شما ذخیره می‌شود.</p>
 
     <form class="admin-form" id="adminForm">
@@ -447,7 +440,7 @@
       </label>
       <div class="admin-actions">
         <button type="submit" class="btn-primary" style="margin:0">افزودن محصول</button>
-        <button type="button" class="btn-secondary" id="closeAdmin" style="margin:0">بستن</button>
+        <button type="button" class="btn-secondary" id="closeAdmin" style="margin:0">بستن و خروج</button>
       </div>
     </form>
 
@@ -462,6 +455,14 @@
 
 <script>
 /* =====================================================
+   تنظیمات
+===================================================== */
+const WHATSAPP_NUMBER = "989000000000"; // ← شماره واتساپ خودت
+const ADMIN_PASSWORD = "ShahrEskenas@1404"; // ← رمز مدیر (قوی بذار)
+const ADMIN_SESSION_KEY = "shahr_admin_auth";
+const SESSION_DURATION = 30 * 60 * 1000; // ۳۰ دقیقه
+
+/* =====================================================
    داده‌های پیش‌فرض
 ===================================================== */
 const DEFAULT_PRODUCTS = [
@@ -472,8 +473,6 @@ const DEFAULT_PRODUCTS = [
   {id:5, title:"۲۰ دلار آمریکا ۲۰۱۳", country:"آمریکا", year:2013, condition:"UNC", price:1450000, image:"https://placehold.co/400x200/0a1120/2fb6a3?text=20+USD", description:"اسکناس ۲۰ دلاری جدید، وضعیت UNC.", isRare:false},
   {id:6, title:"۲۰۰ روبل روسیه ۲۰۱۷", country:"روسیه", year:2017, condition:"XF", price:540000, image:"https://placehold.co/400x200/0a1120/2fb6a3?text=200+RUB", description:"اسکناس ۲۰۰ روبلی روسیه، وضعیت XF.", isRare:false}
 ];
-
-const WHATSAPP_NUMBER = "989000000000"; // ← شماره واتساپ خودت
 
 /* =====================================================
    وضعیت برنامه
@@ -492,12 +491,13 @@ const faNum = n => n.toLocaleString('fa-IR');
 function saveProducts(){ localStorage.setItem('shahr_products', JSON.stringify(products)); }
 function saveCart(){ localStorage.setItem('shahr_cart', JSON.stringify(cart)); }
 
-function showToast(msg){
+function showToast(msg, isError = false){
   const t = $('toast');
   t.textContent = msg;
+  t.classList.toggle('error', isError);
   t.classList.add('show');
   clearTimeout(t._timer);
-  t._timer = setTimeout(()=>t.classList.remove('show'), 2200);
+  t._timer = setTimeout(()=>t.classList.remove('show'), 2500);
 }
 
 /* =====================================================
@@ -513,6 +513,82 @@ $('themeBtn').addEventListener('click', ()=>{
   document.documentElement.setAttribute('data-theme', next);
   localStorage.setItem('shahr_theme', next);
   $('themeBtn').textContent = next === 'dark' ? '🌙' : '☀️';
+});
+
+/* =====================================================
+   🔐 احراز هویت مدیر
+===================================================== */
+function isAdminAuthenticated(){
+  const raw = sessionStorage.getItem(ADMIN_SESSION_KEY);
+  if(!raw) return false;
+  try {
+    const { time } = JSON.parse(raw);
+    if(Date.now() - time > SESSION_DURATION){
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      return false;
+    }
+    return true;
+  } catch { return false; }
+}
+
+function setAdminAuthenticated(){
+  sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ time: Date.now() }));
+}
+
+function requestAdminAccess(){
+  if(isAdminAuthenticated()){
+    openAdminPanel();
+    return;
+  }
+  const pwd = prompt("🔐 رمز مدیریت را وارد کنید:");
+  if(pwd === null) return;
+  if(pwd === ADMIN_PASSWORD){
+    setAdminAuthenticated();
+    showToast("دسترسی مدیر تأیید شد ✅");
+    openAdminPanel();
+  } else {
+    showToast("❌ رمز اشتباه است", true);
+  }
+}
+
+function openAdminPanel(){
+  $('adminPanel').classList.add('open');
+  renderAdminList();
+}
+
+function closeAdminPanel(){
+  $('adminPanel').classList.remove('open');
+  sessionStorage.removeItem(ADMIN_SESSION_KEY);
+  showToast("از حالت مدیر خارج شدید");
+}
+
+/* =====================================================
+   دسترسی مخفی به پنل ادمین
+===================================================== */
+// روش ۱: ۵ کلیک سریع روی لوگو
+let logoClicks = 0, logoTimer = null;
+$('logoBtn').addEventListener('click', (e) => {
+  e.preventDefault();
+  logoClicks++;
+  clearTimeout(logoTimer);
+  logoTimer = setTimeout(()=> logoClicks = 0, 1500);
+  if(logoClicks >= 5){
+    logoClicks = 0;
+    requestAdminAccess();
+  }
+});
+
+// روش ۲: کلید میانبر Ctrl + Shift + A
+document.addEventListener('keydown', (e) => {
+  if(e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a'){
+    e.preventDefault();
+    requestAdminAccess();
+  }
+});
+
+$('closeAdmin').addEventListener('click', closeAdminPanel);
+$('adminPanel').addEventListener('click', e => {
+  if(e.target.id === 'adminPanel') closeAdminPanel();
 });
 
 /* =====================================================
@@ -597,8 +673,7 @@ function renderCountryOptions(){
 function openDetail(id){
   const p = products.find(x=>x.id===id);
   if(!p) return;
-  const card = $('detailCard');
-  card.innerHTML = `
+  $('detailCard').innerHTML = `
     <button class="modal-close" onclick="closeDetail()">✕</button>
     <div class="detail-wrap">
       <div class="detail-img">
@@ -730,19 +805,14 @@ $('contactForm').addEventListener('submit', e => {
 });
 
 /* =====================================================
-   پنل ادمین
+   پنل ادمین - افزودن / حذف
 ===================================================== */
-$('adminFab').addEventListener('click', ()=>{
-  $('adminPanel').classList.add('open');
-  renderAdminList();
-});
-$('closeAdmin').addEventListener('click', ()=> $('adminPanel').classList.remove('open'));
-$('adminPanel').addEventListener('click', e => {
-  if(e.target.id === 'adminPanel') e.target.classList.remove('open');
-});
-
 $('adminForm').addEventListener('submit', e => {
   e.preventDefault();
+  if(!isAdminAuthenticated()){
+    showToast("دسترسی منقضی شده. دوباره وارد شوید.", true);
+    return;
+  }
   const newP = {
     id: nextId++,
     title: $('aTitle').value.trim(),
@@ -780,6 +850,10 @@ function renderAdminList(){
 }
 
 function deleteProduct(id){
+  if(!isAdminAuthenticated()){
+    showToast("دسترسی منقضی شده. دوباره وارد شوید.", true);
+    return;
+  }
   if(!confirm('این محصول حذف شود؟')) return;
   products = products.filter(p=>p.id!==id);
   saveProducts();
