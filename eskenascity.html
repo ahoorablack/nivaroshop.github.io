@@ -458,7 +458,7 @@
    تنظیمات
 ===================================================== */
 const WHATSAPP_NUMBER = "989000000000"; // ← شماره واتساپ خودت
-const ADMIN_PASSWORD = "ShahrEskenas@1404"; // ← رمز مدیر (قوی بذار)
+const ADMIN_PASSWORD = "germany_painter@2026"; // ← رمز مدیر
 const ADMIN_SESSION_KEY = "shahr_admin_auth";
 const SESSION_DURATION = 30 * 60 * 1000; // ۳۰ دقیقه
 
@@ -542,13 +542,22 @@ function requestAdminAccess(){
   }
   const pwd = prompt("🔐 رمز مدیریت را وارد کنید:");
   if(pwd === null) return;
+
   if(pwd === ADMIN_PASSWORD){
     setAdminAuthenticated();
     showToast("دسترسی مدیر تأیید شد ✅");
     openAdminPanel();
-  } else {
-    showToast("❌ رمز اشتباه است", true);
+    return;
   }
+
+  // راهنمای اشتباه تایپی رایج
+  const normalized = pwd.trim().toLowerCase();
+  if(normalized.includes("germany") || normalized.includes("alman")){
+    showToast("❌ رمز اشتباه است. کلمه صحیح «germany» است.", true);
+    return;
+  }
+
+  showToast("❌ رمز اشتباه است", true);
 }
 
 function openAdminPanel(){
