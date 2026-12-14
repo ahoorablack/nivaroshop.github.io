@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>روزنو | برنامه‌ریز شخصی</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--panel2:#f8f9fd;--text:#172033;--muted:#788196;--line:#e7eaf2;--accent:#6558e8;--accent2:#8a7fff;--green:#21a67a;--orange:#f29b38;--red:#e45b6a;--shadow:0 10px 35px #29345b0a}
+[data-theme="dark"]{--bg:#10131b;--panel:#191e29;--panel2:#202634;--text:#eef1fa;--muted:#9ba5ba;--line:#2b3343;--accent:#9388ff;--accent2:#b2aaff;--shadow:0 10px 35px #0002}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,"Segoe UI",sans-serif;transition:.2s}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}a{color:inherit;text-decoration:none}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--panel);border-left:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:22px}.brand{display:flex;align-items:center;gap:12px;padding:4px 10px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#29c9b5);display:grid;place-items:center;color:white;font-weight:900;font-size:22px}.brand strong{font-size:19px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.navlabel{color:var(--muted);font-size:11px;padding:0 12px;margin-bottom:7px}.nav{display:grid;gap:5px}.nav button{display:flex;align-items:center;gap:12px;text-align:right;background:transparent;color:var(--muted);padding:12px;border-radius:12px;font-size:13px}.nav button .ico{width:22px;text-align:center;font-size:17px}.nav button.active,.nav button:hover{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-weight:bold}.sidebottom{margin-top:auto}.mini-card{background:var(--panel2);border:1px solid var(--line);padding:15px;border-radius:16px;font-size:12px;color:var(--muted);line-height:1.9}.mini-card b{color:var(--text)}
+main{padding:28px clamp(16px,3vw,42px);max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}.greeting h1{font-size:25px;margin:0 0 8px}.greeting p{margin:0;color:var(--muted);font-size:13px}.topactions{display:flex;gap:9px;align-items:center}.iconbtn,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:10px 13px}.btn.primary{background:var(--accent);color:white;border-color:transparent}.btn.small{padding:7px 10px;font-size:12px}.btn:hover,.iconbtn:hover{filter:brightness(.97);transform:translateY(-1px)}.view{display:none}.view.active{display:block}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 14px}.sectionhead h2{font-size:17px;margin:0}.sectionhead p{font-size:12px;color:var(--muted);margin:6px 0 0}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:var(--shadow)}.stat{display:flex;justify-content:space-between;align-items:flex-start}.stat .label{font-size:12px;color:var(--muted)}.stat .num{font-size:27px;font-weight:800;margin-top:10px}.stat .badge{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,transparent);font-size:20px}.stat small{display:block;color:var(--muted);font-size:11px;margin-top:7px}.contentgrid{grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr);margin-top:18px}.progressrow{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:14px 0 8px}.progress{height:9px;border-radius:99px;background:var(--panel2);overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#33c9b0);border-radius:99px;transition:.3s}.tasklist{display:grid;gap:9px;margin-top:14px}.task{display:flex;align-items:center;gap:11px;border:1px solid var(--line);background:var(--panel2);padding:12px;border-radius:13px}.task input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px}.taskmain{flex:1;min-width:0}.taskmain b{font-size:13px;display:block;overflow-wrap:anywhere}.taskmain small{color:var(--muted);font-size:11px;display:block;margin-top:5px}.task.done b{text-decoration:line-through;color:var(--muted)}.priority{font-size:10px;padding:4px 7px;border-radius:8px;background:#fce7e9;color:#bd4251}.priority.medium{background:#fff0dc;color:#a96b17}.priority.low{background:#e1f5ee;color:#178260}.delete{color:var(--muted);background:transparent;font-size:17px;padding:3px}.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}.quickform{display:flex;gap:8px;flex-wrap:wrap}.quickform input,.quickform select,.field input,.field textarea,.field select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px;min-width:0}.quickform input{flex:1;min-width:150px}.field{display:grid;gap:7px;margin-bottom:13px}.field label{font-size:12px;color:var(--muted)}.field input,.field textarea,.field select{width:100%}.field textarea{min-height:90px;resize:vertical}.two{grid-template-columns:1fr 1fr}.habitgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.habit{display:flex;align-items:center;gap:12px}.habit .hicon{width:42px;height:42px;background:var(--panel2);border-radius:13px;display:grid;place-items:center;font-size:21px}.habit .hbody{flex:1}.habit b{font-size:13px}.habit small{display:block;color:var(--muted);margin-top:5px;font-size:11px}.habit button{background:var(--panel2);color:var(--accent);padding:8px;border-radius:10px}.calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.dayname{text-align:center;color:var(--muted);font-size:11px;padding:8px}.calday{min-height:82px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px;font-size:12px}.calday.today{border:2px solid var(--accent)}.calday .dots{display:flex;gap:4px;margin-top:9px}.dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}.timeline{display:grid;gap:8px}.slot{display:grid;grid-template-columns:75px 1fr;gap:12px;align-items:stretch}.slot time{color:var(--muted);font-size:12px;padding-top:13px}.slot .slotbody{border-right:3px solid var(--accent);background:var(--panel2);padding:12px 15px;border-radius:10px;font-size:13px}.slot small{display:block;color:var(--muted);margin-top:5px}.note{width:100%;min-height:210px;background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:15px;border-radius:14px}.timer{text-align:center;padding:35px}.timer .clock{font-size:64px;font-weight:800;letter-spacing:2px;margin:20px 0}.timer .ring{width:230px;height:230px;border:10px solid var(--line);border-top-color:var(--accent);border-radius:50%;margin:auto;display:grid;place-items:center}.timer .ring .clock{font-size:40px}.goal{margin-bottom:13px}.goalhead{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:10px}.toast{position:fixed;bottom:24px;left:24px;background:var(--text);color:var(--panel);padding:12px 18px;border-radius:12px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:none}.modal{position:fixed;inset:0;background:#0006;display:none;align-items:center;justify-content:center;padding:20px;z-index:10}.modal.show{display:flex}.modalbox{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;width:min(520px,100%);max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modalhead h3{margin:0}.mobilemenu{display:none}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.contentgrid{grid-template-columns:1fr}.habitgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:5;right:-270px;width:250px;transition:.25s;box-shadow:var(--shadow)}.sidebar.open{right:0}.mobilemenu{display:inline-block}.topbar{align-items:flex-start}.greeting h1{font-size:20px}.stats{gap:10px}.card{padding:15px}.habitgrid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.calendar{gap:3px}.calday{min-height:58px;padding:5px;font-size:10px}.dayname{font-size:9px;padding:5px}.slot{grid-template-columns:55px 1fr}.timer .ring{width:200px;height:200px}.timer .clock{font-size:48px}}
+</style></head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<div class="brand"><div class="logo">ر</div><div><strong>روزنو</strong><small>Personal productivity</small></div></div>
+<div><div class="navlabel">فضای کاری</div><nav class="nav">
+<button class="active" data-view="dashboard"><span class="ico">▦</span>داشبورد</button>
+<button data-view="tasks"><span class="ico">☑</span>کارهای امروز</button>
+<button data-view="goals"><span class="ico">◎</span>اهداف</button>
+<button data-view="calendar"><span class="ico">▦</span>تقویم</button>
+<button data-view="habits"><span class="ico">↻</span>عادت‌های روزانه</button>
+<button data-view="planner"><span class="ico">✦</span>برنامه‌ریز هوشمند</button>
+<button data-view="focus"><span class="ico">◷</span>تمرکز</button>
+<button data-view="notes"><span class="ico">▤</span>یادداشت‌ها</button>
+<button data-view="analytics"><span class="ico">▥</span>گزارش‌ها</button>
+<button data-view="settings"><span class="ico">⚙</span>تنظیمات</button>
+</nav></div>
+<div class="sidebottom mini-card"><b>یادآوری کوچک ✨</b><br>قرار نیست همه‌چیز را یک‌باره انجام بدهی؛ فقط قدم بعدی را بردار.</div>
+</aside>
+<main>
+<header class="topbar"><div class="greeting"><div style="display:flex;gap:8px;align-items:center"><button class="iconbtn mobilemenu" id="mobilemenu">☰</button><h1 id="greet">سلام، روزت بخیر 👋</h1></div><p id="todayline"></p></div><div class="topactions"><button class="iconbtn" id="themeBtn" title="تغییر تم">🌙</button><button class="btn primary" id="addTaskBtn">＋ کار جدید</button></div></header>
+<section class="view active" id="view-dashboard">
+<div class="grid stats">
+<div class="card stat"><div><div class="label">وظایف امروز</div><div class="num" id="statTasks">0/0</div><small>وظایف انجام‌شده</small></div><div class="badge">☑</div></div>
+<div class="card stat"><div><div class="label">پیشرفت روز</div><div class="num" id="statProgress">0%</div><small>قدم‌به‌قدم جلو برو</small></div><div class="badge">⚡</div></div>
+<div class="card stat"><div><div class="label">عادت‌های امروز</div><div class="num" id="statHabits">0/0</div><small>تداوم از کمال مهم‌تره</small></div><div class="badge">↻</div></div>
+<div class="card stat"><div><div class="label">اهداف فعال</div><div class="num" id="statGoals">0</div><small>چیزهایی که دنبال می‌کنی</small></div><div class="badge">◎</div></div>
+</div>
+<div class="grid contentgrid"><div class="card"><div class="sectionhead" style="margin-top:0"><div><h2>کارهای امروز</h2><p>تمرکزت را روی قدم بعدی بگذار</p></div><button class="btn small" data-goto="tasks">مشاهده همه</button></div><div class="progressrow"><span>پیشرفت وظایف</span><b id="taskPct">0%</b></div><div class="progress"><span id="taskBar" style="width:0"></span></div><div class="tasklist" id="dashTasks"></div></div>
+<div class="card"><div class="sectionhead" style="margin-top:0"><div><h2>برنامه امروز</h2><p>زمان‌بندی نزدیک</p></div><button class="btn small" data-goto="planner">برنامه‌ریزی</button></div><div id="dashTimeline" class="timeline"></div></div></div>
+<div class="sectionhead"><div><h2>عادت‌های روزانه</h2><p>هر روز کمی بهتر</p></div><button class="btn small" data-goto="habits">مدیریت عادت‌ها</button></div><div class="grid habitgrid" id="dashHabits"></div>
+</section>
+<section class="view" id="view-tasks"><div class="sectionhead"><div><h2>کارهای امروز</h2><p>وظایف را اضافه کن، اولویت بده و انجام‌شده علامت بزن.</p></div><button class="btn primary" onclick="openTaskModal()">＋ افزودن وظیفه</button></div><div class="card"><div class="quickform"><input id="quickTask" placeholder="مثلاً: ۳۰ دقیقه درس ریاضی"><select id="quickPriority"><option value="high">اولویت بالا</option><option value="medium" selected>متوسط</option><option value="low">کم</option></select><input id="quickTime" type="time" value="16:00"><button class="btn primary" id="quickAdd">افزودن</button></div><div class="tasklist" id="allTasks"></div></div></section>
+<section class="view" id="view-goals"><div class="sectionhead"><div><h2>اهداف من</h2><p>هدف‌های بزرگ را به پیشرفت‌های کوچک تبدیل کن.</p></div><button class="btn primary" onclick="openGoalModal()">＋ هدف جدید</button></div><div class="grid two" id="goalList"></div></section>
+<section class="view" id="view-calendar"><div class="sectionhead"><div><h2>تقویم</h2><p>نمای ماهانه با وظایف ثبت‌شده</p></div></div><div class="card"><div class="calendar-head"><button class="btn small" id="prevMonth">→ ماه قبل</button><b id="monthTitle"></b><button class="btn small" id="nextMonth">ماه بعد ←</button></div><div class="calendar" id="calendarGrid"></div></div></section>
+<section class="view" id="view-habits"><div class="sectionhead"><div><h2>عادت‌های روزانه</h2><p>عادت‌های کوچک، تغییرهای بزرگ.</p></div><button class="btn primary" onclick="openHabitModal()">＋ عادت جدید</button></div><div class="grid habitgrid" id="habitList"></div></section>
+<section class="view" id="view-planner"><div class="sectionhead"><div><h2>برنامه‌ریز هوشمند</h2><p>اطلاعات روزت را وارد کن تا برنامه پیشنهادی زمان‌بندی‌شده بسازیم.</p></div></div><div class="grid contentgrid"><div class="card"><div class="field"><label>کارهایی که باید انجام بدی (هر کار در یک خط)</label><textarea id="plannerInput" placeholder="درس خواندن&#10;تمرین ورزش&#10;مرتب کردن اتاق&#10;کار روی پروژه"></textarea></div><div class="grid two"><div class="field"><label>از چه ساعتی شروع می‌کنی؟</label><input id="plannerStart" type="time" value="15:30"></div><div class="field"><label>تا چه ساعتی وقت داری؟</label><input id="plannerEnd" type="time" value="21:30"></div><div class="field"><label>مدت هر کار (دقیقه)</label><input id="plannerDuration" type="number" min="10" max="240" value="45"></div><div class="field"><label>استراحت بین کارها (دقیقه)</label><input id="plannerBreak" type="number" min="0" max="60" value="10"></div></div><button class="btn primary" id="makePlan">✦ ساخت برنامه پیشنهادی</button><p id="plannerStatus" style="font-size:11px;color:var(--muted);line-height:1.9">دستیار هوشمند روزنو فعال است؛ برای ساخت برنامه به اینترنت نیاز داری.</p></div><div class="card"><h3 style="margin-top:0">برنامه پیشنهادی</h3><div id="plannerResult" class="timeline"><div class="empty">کارهایت را وارد کن و روی «ساخت برنامه» بزن.</div></div><button class="btn" id="savePlan" style="margin-top:15px;display:none">ذخیره به کارهای امروز</button></div></div></section>
+<section class="view" id="view-focus"><div class="sectionhead"><div><h2>تایمر تمرکز</h2><p>یک بازه کوتاه، بدون حواس‌پرتی.</p></div></div><div class="card timer"><div><button class="btn small" data-min="25">پومودورو ۲۵ دقیقه</button> <button class="btn small" data-min="45">تمرکز ۴۵ دقیقه</button> <button class="btn small" data-min="5">استراحت ۵ دقیقه</button></div><div class="ring"><div><div class="clock" id="clock">25:00</div><small style="color:var(--muted)">زمان باقی‌مانده</small></div></div><div style="display:flex;justify-content:center;gap:10px;margin-top:20px"><button class="btn primary" id="timerStart">شروع</button><button class="btn" id="timerReset">ریست</button></div><p id="timerStatus" style="color:var(--muted);font-size:12px">آماده‌ای؟ یک کار را انتخاب کن.</p></div></section>
+<section class="view" id="view-notes"><div class="sectionhead"><div><h2>یادداشت‌ها</h2><p>ایده‌ها و فکرهای روزت را اینجا نگه دار.</p></div><span style="font-size:12px;color:var(--green)" id="noteSaved">ذخیره خودکار فعال است</span></div><textarea class="note" id="notes" placeholder="امروز چه چیزی در ذهنته؟"></textarea></section>
+<section class="view" id="view-analytics"><div class="sectionhead"><div><h2>گزارش‌ها</h2><p>نگاهی ساده به عملکرد امروزت.</p></div></div><div class="grid stats"><div class="card"><div class="label">وظایف تکمیل‌شده</div><div class="num" id="anDone">0</div></div><div class="card"><div class="label">وظایف باقی‌مانده</div><div class="num" id="anLeft">0</div></div><div class="card"><div class="label">نرخ تکمیل</div><div class="num" id="anRate">0%</div></div><div class="card"><div class="label">عادت‌های تیک‌خورده</div><div class="num" id="anHabit">0</div></div></div><div class="card" style="margin-top:16px"><h3>خلاصه</h3><p id="analyticsText" style="color:var(--muted);line-height:2;font-size:13px"></p></div></section>
+<section class="view" id="view-settings"><div class="sectionhead"><div><h2>تنظیمات</h2><p>شخصی‌سازی تجربه روزنو.</p></div></div><div class="card"><div class="sectionhead" style="margin-top:0"><div><b>ظاهر سایت</b><p>حالت روشن یا تاریک</p></div><button class="btn" id="settingsTheme">تغییر تم ☾/☀</button></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><div class="sectionhead"><div><b>اطلاعات</b><p>نسخه تک‌فایلی؛ داده‌ها در همین مرورگر ذخیره می‌شوند.</p></div><button class="btn" id="exportData">خروجی گرفتن JSON</button></div><div class="sectionhead"><div><b>پاک‌سازی داده‌ها</b><p>حذف همه اطلاعات ذخیره‌شده در این مرورگر.</p></div><button class="btn" style="color:var(--red)" id="clearData">پاک کردن اطلاعات</button></div></div></section>
+</main></div>
+<div class="modal" id="modal"><div class="modalbox"><div class="modalhead"><h3 id="modalTitle">افزودن</h3><button class="delete" id="closeModal">✕</button></div><div id="modalBody"></div></div></div><div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const todayKey=()=>new Date().toISOString().slice(0,10);
+const faDate=new Intl.DateTimeFormat('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+let data=JSON.parse(localStorage.getItem('rozno-data')||'null')||{tasks:[],goals:[],habits:[{id:1,name:'مطالعه',icon:'📚',done:false},{id:2,name:'نوشیدن آب',icon:'💧',done:false},{id:3,name:'تحرک و ورزش',icon:'🏃',done:false}],notes:'',theme:'light',plan:[]};
+let calDate=new Date(), timerSeconds=25*60,timerInterval=null,timerRunning=false,planDraft=[];
+function save(){localStorage.setItem('rozno-data',JSON.stringify(data));renderAll()}
+function uid(){return Date.now()+Math.floor(Math.random()*1000)}
+function toast(s){let t=$('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function applyTheme(){document.documentElement.dataset.theme=data.theme;$('#themeBtn').textContent=data.theme==='dark'?'☀️':'🌙'}
+function toggleTheme(){data.theme=data.theme==='dark'?'light':'dark';applyTheme();save()}
+function switchView(v){$$('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+v));$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));$('#sidebar').classList.remove('open');let titles={dashboard:'داشبورد',tasks:'کارهای امروز',goals:'اهداف',calendar:'تقویم',habits:'عادت‌های روزانه',planner:'برنامه‌ریز هوشمند',focus:'تمرکز',notes:'یادداشت‌ها',analytics:'گزارش‌ها',settings:'تنظیمات'};document.title=titles[v]+' | روزنو';}
+function taskHtml(t){return `<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"><div class="taskmain"><b>${esc(t.title)}</b><small>${t.time||'بدون ساعت'} · ${t.date||'امروز'}</small></div><span class="priority ${t.priority}">${t.priority==='high'?'بالا':t.priority==='low'?'کم':'متوسط'}</span><button class="delete" onclick="delTask(${t.id})">×</button></div>`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addTask(title,time='16:00',priority='medium',date=todayKey()){if(!title.trim())return;data.tasks.push({id:uid(),title:title.trim(),time,priority,date,done:false});save();toast('وظیفه اضافه شد')}
+function toggleTask(id){let t=data.tasks.find(x=>x.id===id);if(t)t.done=!t.done;save()}
+function delTask(id){data.tasks=data.tasks.filter(x=>x.id!==id);save();toast('وظیفه حذف شد')}
+function renderTasks(){let ts=data.tasks.filter(t=>t.date===todayKey());$('#allTasks').innerHTML=ts.length?ts.sort((a,b)=>(a.time||'').localeCompare(b.time||'')).map(taskHtml).join(''):'<div class="empty">هنوز کاری ثبت نکردی. اولین وظیفه‌ات را اضافه کن 🌱</div>';$('#dashTasks').innerHTML=ts.slice(0,5).map(taskHtml).join('')||'<div class="empty">برای امروز وظیفه‌ای نداری.</div>';let done=ts.filter(t=>t.done).length,p=ts.length?Math.round(done/ts.length*100):0;$('#statTasks').textContent=done+'/'+ts.length;$('#statProgress').textContent=p+'%';$('#taskPct').textContent=p+'%';$('#taskBar').style.width=p+'%';$('#anDone').textContent=done;$('#anLeft').textContent=ts.length-done;$('#anRate').textContent=p+'%';$('#analyticsText').textContent=ts.length?`امروز ${ts.length} وظیفه داری و ${done} مورد را انجام داده‌ای. ${p===100?'آفرین! همه کارها تکمیل شدند.':p>=50?'بیش از نیمه راه را رفتی؛ ادامه بده.':'با یک کار کوچک شروع کن و به مسیر برگرد.'}`:'هنوز وظیفه‌ای برای امروز ثبت نشده.'}
+function openModal(title,body,after){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=body;$('#modal').classList.add('show');if(after)after()}
+function closeModal(){$('#modal').classList.remove('show')}
+function openTaskModal(){openModal('افزودن وظیفه',`<div class="field"><label>عنوان کار</label><input id="mTask" placeholder="چه کاری باید انجام بدی؟"></div><div class="grid two"><div class="field"><label>ساعت</label><input id="mTime" type="time" value="16:00"></div><div class="field"><label>اولویت</label><select id="mPriority"><option value="high">بالا</option><option value="medium" selected>متوسط</option><option value="low">کم</option></select></div></div><button class="btn primary" id="mAdd">ثبت وظیفه</button>`,()=>$('#mAdd').onclick=()=>{addTask($('#mTask').value,$('#mTime').value,$('#mPriority').value);closeModal()})}
+function openGoalModal(){openModal('هدف جدید',`<div class="field"><label>عنوان هدف</label><input id="gName" placeholder="مثلاً یادگیری طراحی وب"></div><div class="field"><label>پیشرفت فعلی (%)</label><input id="gProgress" type="number" min="0" max="100" value="0"></div><button class="btn primary" id="gAdd">ثبت هدف</button>`,()=>$('#gAdd').onclick=()=>{let n=$('#gName').value.trim();if(n){data.goals.push({id:uid(),name:n,progress:Math.min(100,Math.max(0,+$('#gProgress').value||0))});save();closeModal();toast('هدف ثبت شد')}})}
+function renderGoals(){$('#statGoals').textContent=data.goals.length;$('#goalList').innerHTML=data.goals.map(g=>`<div class="card goal"><div class="goalhead"><b>${esc(g.name)}</b><button class="delete" onclick="delGoal(${g.id})">×</button></div><div class="progress"><span style="width:${g.progress}%"></span></div><div class="progressrow"><span>پیشرفت</span><b>${g.progress}%</b></div><input type="range" min="0" max="100" value="${g.progress}" style="width:100%;accent-color:var(--accent)" oninput="updateGoal(${g.id},this.value)"></div>`).join('')||'<div class="card empty">هنوز هدفی اضافه نشده.</div>'}
+function updateGoal(id,v){let g=data.goals.find(x=>x.id===id);if(g){g.progress=+v;localStorage.setItem('rozno-data',JSON.stringify(data));renderGoals()}}
+function delGoal(id){data.goals=data.goals.filter(x=>x.id!==id);save()}
+function openHabitModal(){openModal('عادت جدید',`<div class="field"><label>نام عادت</label><input id="hName" placeholder="مثلاً مطالعه روزانه"></div><div class="field"><label>ایموجی</label><input id="hIcon" value="✨" maxlength="4"></div><button class="btn primary" id="hAdd">ثبت عادت</button>`,()=>$('#hAdd').onclick=()=>{let n=$('#hName').value.trim();if(n){data.habits.push({id:uid(),name:n,icon:$('#hIcon').value||'✨',done:false});save();closeModal()}})}
+function toggleHabit(id){let h=data.habits.find(x=>x.id===id);if(h)h.done=!h.done;save()}
+function delHabit(id){data.habits=data.habits.filter(x=>x.id!==id);save()}
+function habitHtml(h){return `<div class="card habit"><div class="hicon">${esc(h.icon)}</div><div class="hbody"><b>${esc(h.name)}</b><small>${h.done?'امروز انجام شد ✓':'برای امروز ثبت نشده'}</small></div><button onclick="toggleHabit(${h.id})">${h.done?'✓ انجام شد':'تیک بزن'}</button><button class="delete" onclick="delHabit(${h.id})">×</button></div>`}
+function renderHabits(){$('#habitList').innerHTML=data.habits.map(habitHtml).join('')||'<div class="card empty">عادت جدیدی اضافه کن.</div>';$('#dashHabits').innerHTML=data.habits.slice(0,3).map(habitHtml).join('')||'<div class="empty">عادت ثبت نشده.</div>';let d=data.habits.filter(h=>h.done).length;$('#statHabits').textContent=d+'/'+data.habits.length;$('#anHabit').textContent=d}
+function renderTimeline(){let ts=data.tasks.filter(t=>t.date===todayKey()&&t.time).sort((a,b)=>a.time.localeCompare(b.time)).slice(0,4);$('#dashTimeline').innerHTML=ts.map(t=>`<div class="slot"><time>${esc(t.time)}</time><div class="slotbody">${esc(t.title)}<small>${t.done?'انجام‌شده ✓':'در برنامه امروز'}</small></div></div>`).join('')||'<div class="empty">زمان‌بندی هنوز خالی است.</div>'}
+function renderCalendar(){let y=calDate.getFullYear(),m=calDate.getMonth();$('#monthTitle').textContent=new Intl.DateTimeFormat('fa-IR',{month:'long',year:'numeric'}).format(calDate);let first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();let offset=(first+1)%7;let names=['ش','ی','د','س','چ','پ','ج'];let out=names.map(n=>`<div class="dayname">${n}</div>`).join('');for(let i=0;i<offset;i++)out+='<div></div>';for(let d=1;d<=days;d++){let date=new Date(y,m,d),key=date.toISOString().slice(0,10),cnt=data.tasks.filter(t=>t.date===key).length;out+=`<div class="calday ${key===todayKey()?'today':''}"><b>${new Intl.NumberFormat('fa-IR').format(d)}</b>${cnt?`<div class="dots">${Array(Math.min(cnt,5)).fill('<span class="dot"></span>').join('')}</div><small>${cnt} کار</small>`:''}</div>`}$('#calendarGrid').innerHTML=out}
+function renderAll(){applyTheme();renderTasks();renderGoals();renderHabits();renderTimeline();renderCalendar();$('#notes').value=data.notes||''}
+const ROZNO_AI_URL='https://rozno-ai.ahooramnsr.workers.dev';
+
+function extractAIText(result){
+  if(typeof result==='string') return result;
+  if(result?.response) return result.response;
+  if(result?.choices?.[0]?.message?.content) return result.choices[0].message.content;
+  if(result?.output_text) return result.output_text;
+  return JSON.stringify(result);
+}
+
+function parsePlanJSON(text){
+  // مدل ممکن است JSON را داخل بلوک Markdown با برچسب json برگرداند.
+  // همه‌ی حصارهای کد را حذف می‌کنیم و فقط شیء JSON را می‌خوانیم.
+  let cleaned=String(text ?? '').trim()
+    .replace(/```\s*(?:json)?\s*/gi,'')
+    .replace(/```/g,'')
+    .trim();
+  const first=cleaned.indexOf('{');
+  const last=cleaned.lastIndexOf('}');
+  if(first<0 || last<=first) throw new Error('JSON در پاسخ هوش مصنوعی پیدا نشد');
+  cleaned=cleaned.slice(first,last+1);
+  const parsed=JSON.parse(cleaned);
+  if(!parsed || !Array.isArray(parsed.schedule)) throw new Error('ساختار برنامه قابل تشخیص نیست');
+  const toMin=t=>{
+    const match=String(t ?? '').trim().match(/^(\d{1,2}):(\d{2})$/);
+    if(!match) throw new Error('فرمت ساعت باید مثل 15:30 باشد');
+    const hour=Number(match[1]), minute=Number(match[2]);
+    if(hour>23 || minute>59) throw new Error('ساعت نامعتبر در پاسخ هوش مصنوعی');
+    return hour*60+minute;
+  };
+  return parsed.schedule.map(item=>{
+    const start=toMin(item.start);
+    const end=toMin(item.end);
+    if(end<=start) throw new Error('ساعت پایان یک فعالیت باید بعد از ساعت شروع باشد');
+    return {
+      title:String(item.title || 'کار').trim(),
+      start,
+      end,
+      reason:String(item.reason || '').trim()
+    };
+  });
+}
+
+async function makePlan(){
+  const lines=$('#plannerInput').value.split('\n').map(x=>x.trim()).filter(Boolean);
+  if(!lines.length){toast('اول کارها را وارد کن');return}
+  const start=$('#plannerStart').value;
+  const end=$('#plannerEnd').value;
+  if(!start || !end || end<=start){toast('ساعت شروع و پایان را درست وارد کن');return}
+  const duration=Math.max(10,Math.min(240,+$('#plannerDuration').value||45));
+  const breakMinutes=Math.max(0,Math.min(60,+$('#plannerBreak').value||0));
+  const button=$('#makePlan');
+  const status=$('#plannerStatus');
+  button.disabled=true;
+  button.textContent='در حال فکر کردن...';
+  status.textContent='روزنو در حال بررسی کارها و چیدن برنامه است؛ ممکن است کمی طول بکشد.';
+  $('#plannerResult').innerHTML='<div class="empty">در حال دریافت برنامه از هوش مصنوعی...</div>';
+  $('#savePlan').style.display='none';
+  planDraft=[];
+  try{
+    const response=await fetch(ROZNO_AI_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        tasks:lines.join('\n'),
+        startTime:start,
+        endTime:end,
+        duration,
+        breakMinutes
+      })
+    });
+    const raw=await response.text();
+    let result;
+    try{result=JSON.parse(raw)}catch{throw new Error('پاسخ سرور JSON معتبر نیست: '+raw.slice(0,180))}
+    if(!response.ok) throw new Error(result.error||result.details||('خطای سرور '+response.status));
+    const aiText=extractAIText(result);
+    try{
+      planDraft=parsePlanJSON(aiText);
+      const total=planDraft.map(p=>`<div class="slot"><time>${fmt(p.start)}</time><div class="slotbody">${esc(p.title)}<small>${fmt(p.start)} تا ${fmt(p.end)} · ${p.end-p.start} دقیقه${p.reason?' · '+esc(p.reason):''}</small></div></div>`).join('');
+      $('#plannerResult').innerHTML=total||'<div class="empty">هوش مصنوعی برنامه‌ای برنگرداند؛ دوباره تلاش کن.</div>';
+      $('#savePlan').style.display=planDraft.length?'inline-block':'none';
+      status.textContent='برنامه با هوش مصنوعی ساخته شد. قبل از ذخیره، زمان‌ها را بررسی کن.';
+      if(planDraft.length) toast('برنامه هوشمند آماده شد');
+    }catch(parseError){
+      $('#plannerResult').innerHTML='';
+      const output=document.createElement('div');
+      output.style.cssText='white-space:pre-wrap;line-height:2;font-size:13px;overflow-wrap:anywhere';
+      output.textContent=aiText;
+      $('#plannerResult').appendChild(output);
+      status.textContent='پاسخ هوش مصنوعی دریافت شد، اما قالب زمان‌بندی برای ذخیره خودکار قابل تشخیص نبود.';
+      toast('پاسخ AI دریافت شد');
+    }
+  }catch(error){
+    $('#plannerResult').innerHTML=`<div class="empty">اتصال به روزنو ناموفق بود.<br>${esc(error.message)}<br><br>اتصال اینترنت و تنظیمات Worker را بررسی کن.</div>`;
+    status.textContent='در دریافت پاسخ مشکلی پیش آمد.';
+    toast('خطا در اتصال به هوش مصنوعی');
+  }finally{
+    button.disabled=false;
+    button.textContent='✦ ساخت برنامه پیشنهادی';
+  }
+}
+function fmt(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function savePlan(){if(!planDraft.length){toast('برنامه‌ای برای ذخیره وجود ندارد');return}planDraft.forEach(p=>addTask(p.title,fmt(p.start),'medium'));toast('برنامه هوشمند به وظایف امروز اضافه شد')}
+function setTimer(min){clearInterval(timerInterval);timerRunning=false;timerSeconds=min*60;updateClock();$('#timerStatus').textContent='آماده شروع'}
+function updateClock(){$('#clock').textContent=fmt(Math.floor(timerSeconds/60))+':'+String(timerSeconds%60).padStart(2,'0')}
+function startTimer(){if(timerRunning){clearInterval(timerInterval);timerRunning=false;$('#timerStart').textContent='ادامه';return}timerRunning=true;$('#timerStart').textContent='مکث';timerInterval=setInterval(()=>{timerSeconds--;updateClock();if(timerSeconds<=0){clearInterval(timerInterval);timerRunning=false;$('#timerStart').textContent='شروع';$('#timerStatus').textContent='زمان تمام شد! کمی استراحت کن 🎉';toast('بازه تمرکز تمام شد')}},1000)}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rozno-backup.json';a.click();URL.revokeObjectURL(a.href)}
+$('#quickAdd').onclick=()=>{addTask($('#quickTask').value,$('#quickTime').value,$('#quickPriority').value);$('#quickTask').value=''};$('#quickTask').addEventListener('keydown',e=>{if(e.key==='Enter')$('#quickAdd').click()});
+$('#addTaskBtn').onclick=openTaskModal;$('#themeBtn').onclick=toggleTheme;$('#settingsTheme').onclick=toggleTheme;$('#closeModal').onclick=closeModal;$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};$('#makePlan').onclick=makePlan;$('#savePlan').onclick=savePlan;$('#notes').oninput=()=>{data.notes=$('#notes').value;localStorage.setItem('rozno-data',JSON.stringify(data));$('#noteSaved').textContent='ذخیره شد ✓'};$('#prevMonth').onclick=()=>{calDate.setMonth(calDate.getMonth()-1);renderCalendar()};$('#nextMonth').onclick=()=>{calDate.setMonth(calDate.getMonth()+1);renderCalendar()};$('#timerStart').onclick=startTimer;$('#timerReset').onclick=()=>setTimer(25);$$('[data-min]').forEach(b=>b.onclick=()=>setTimer(+b.dataset.min));$('#exportData').onclick=exportData;$('#clearData').onclick=()=>{if(confirm('مطمئنی همه اطلاعات این مرورگر پاک شود؟')){localStorage.removeItem('rozno-data');location.reload()}};$('#mobilemenu').onclick=()=>$('#sidebar').classList.toggle('open');$$('.nav button').forEach(b=>b.onclick=()=>switchView(b.dataset.view));$$('[data-goto]').forEach(b=>b.onclick=()=>switchView(b.dataset.goto));
+let now=new Date();$('#todayline').textContent=faDate.format(now);let hour=now.getHours();$('#greet').textContent=hour<12?'صبح بخیر 👋':hour<17?'سلام، روزت بخیر 👋':'شب بخیر 🌙';applyTheme();renderAll();updateClock();
+</script></body></html>
